@@ -27,7 +27,7 @@ object FavoriteViews {
         view.setTextColor(LauncherConfig.resolvedTextColor(context))
 
         if (LauncherConfig.iconsShown.get(context)) {
-            view.bindAppIcon(favorite.intent, IconPosition.START)
+            view.bindAppIcon(favorite, IconPosition.START)
         } else {
             view.clearAppIcon()
         }

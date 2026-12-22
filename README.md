@@ -17,6 +17,7 @@ nLauncher is a simple launcher based on its namesake, [mLauncher](https://github
 * Simple home screen with rearrangeable fav apps and widgets
 * Gestures, basic theme customization
 * Support for icon packs
+* Accepts pinned shortcuts from other apps (browser pages and PWAs)
 * Search sorts by recently opened apps
 * As lightweight as possible
 
@@ -29,7 +30,6 @@ nLauncher is a simple launcher based on its namesake, [mLauncher](https://github
 
 ## TODO
 
-* Support for adding custom intents (PWAs)
 * Renaming apps
 * Add more widgets and add configuration for them
 * Onboarding UI

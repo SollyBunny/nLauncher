@@ -109,11 +109,8 @@ object LauncherConfig {
         SettingList(
             key = "favorites",
             default = ::defaultFavorites,
-            encode = { it.intent.toUri(Intent.URI_INTENT_SCHEME) },
-            decode = { line ->
-                runCatching { FavoriteApp(Intent.parseUri(line, Intent.URI_INTENT_SCHEME)) }
-                    .getOrNull()
-            },
+            encode = { it.serialize() },
+            decode = FavoriteApp::deserialize,
         )
 
     val widgets: SettingList<Widget> =

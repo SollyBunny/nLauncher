@@ -4,10 +4,14 @@ import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.content.res.Resources
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
+import android.graphics.drawable.BitmapDrawable
 import android.graphics.drawable.Drawable
 import android.net.Uri
 import android.os.Handler
 import android.os.Looper
+import android.util.Base64
 import android.util.Log
 import java.util.concurrent.Executors
 import java.util.concurrent.RejectedExecutionException
@@ -72,6 +76,34 @@ object Icons {
     private val failed = mutableSetOf<IntentKey>()
     private var generation: Int = 0
 
+    /** Pinned shortcuts bring their own icon, which cannot be resolved from an intent. */
+    private val shortcutIcons = mutableMapOf<String, Bitmap>()
+
+    /**
+     * The icon of [favorite], or null while it is being loaded. Shortcut icons are
+     * decoded from the favourite itself; everything else goes through [icon].
+     */
+    fun icon(
+        context: Context,
+        favorite: FavoriteApp,
+        onReady: ((Drawable?) -> Unit)? = null,
+    ): Drawable? {
+        val encoded = favorite.icon ?: return icon(context, favorite.intent, onReady)
+        val bitmap =
+            shortcutIcons[encoded]
+                ?: runCatching {
+                    val bytes = Base64.decode(encoded, Base64.NO_WRAP)
+                    BitmapFactory.decodeByteArray(bytes, 0, bytes.size)
+                }.getOrNull()
+                ?: return null.also { onReady?.invoke(null) }
+        shortcutIcons[encoded] = bitmap
+        // A BitmapDrawable is a view onto the cached bitmap, not the bitmap itself,
+        // so every row can mutate and draw its own copy.
+        val drawable = BitmapDrawable(context.resources, bitmap)
+        onReady?.invoke(drawable)
+        return drawable
+    }
+
     fun icon(
         context: Context,
         intent: Intent,
@@ -104,6 +136,7 @@ object Icons {
         generation += 1
         iconPackQuery = null
         cache.clear()
+        shortcutIcons.clear()
         failed.clear()
         loading.clear()
         val dropped = waiting.values.flatten()

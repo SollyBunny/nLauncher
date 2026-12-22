@@ -34,6 +34,20 @@
             </intent-filter>
         </activity>
 
+        <!--
+            The system sends pin requests from other apps here: a browser adding a
+            page or installing a web app (PWA) goes through this confirmation flow.
+        -->
+        <activity
+            android:name=".ShortcutActivity"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:theme="@style/Theme.nLauncher.Launcher">
+            <intent-filter>
+                <action android:name="android.content.pm.action.CONFIRM_PIN_SHORTCUT" />
+            </intent-filter>
+        </activity>
+
     </application>
 
 </manifest>

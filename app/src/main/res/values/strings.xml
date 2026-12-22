@@ -49,6 +49,8 @@
     <string name="defaults">Defaults</string>
     <string name="clear_favorites_confirmation">All favorite apps will be removed.</string>
     <string name="add_favorite">Add favorite</string>
+    <string name="add_shortcut_title">Add shortcut</string>
+    <string name="add_shortcut_message">Add \"%1$s\" to your home screen?</string>
 
     <!-- Reordering and rows, shared by both editors -->
     <string name="move_item">Move</string>
